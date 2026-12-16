@@ -3,8 +3,8 @@
 Адаптивный шаблон страницы подписки для PasarGuard.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
 </p>
 
 ## Возможности
@@ -25,48 +25,43 @@
 | `v2` | `v3` |
 | Остальные версии | `v2`, `v1` |
 
-## Быстрый старт (рекомендуется)
+## Быстрая установка (рекомендуется)
 
-Запустите скрипт установки (выберите язык по умолчанию):
+GitHub Actions заранее собирает HTML-файлы для всех языков и сохраняет их в каталоге `dist/` репозитория. Сервер только скачивает готовый файл: Bun, Node.js, исходный код и сборка на сервере не требуются.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/PasarGuard/subscription-template/main/install.sh | sudo bash -s -- --lang ru
+curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang ru
 ```
 
-Поддерживаемые значения `--lang`: `en`, `fa`, `zh`, `ru`
-Поддерживаемые значения `--version`: `latest` (по умолчанию) или тег релиза, например `v2.0.0`
-Чтобы установить конкретный релиз, добавьте `--version <tag>`.
+Поддерживаемые значения `--lang`: `en`, `fa`, `zh`, `ru`. Чтобы установить сборку из другой ветки или тега, содержащего готовые файлы, добавьте `--version <branch-or-tag>`.
 
 ## Установка вручную
 
-1. Скачайте шаблон:
-
 ```sh
 sudo mkdir -p /var/lib/pasarguard/templates/subscription
-sudo wget -O /var/lib/pasarguard/templates/subscription/index.html \
-https://github.com/PasarGuard/subscription-template/releases/latest/download/ru.html
+sudo curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/dist/ru.html -o /var/lib/pasarguard/templates/subscription/index.html
 ```
 
-2. Настройте PasarGuard в `/opt/pasarguard/.env`:
+Настройте PasarGuard в `/opt/pasarguard/.env`:
 
 ```dotenv
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/pasarguard/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
 ```
 
-3. Перезапустите:
+Перезапустите:
 
 ```sh
 pasarguard restart
 ```
 
-## Сборка Из Исходников
+## Сборка из исходников
 
 ```sh
-git clone https://github.com/PasarGuard/subscription-template.git
-cd subscription-template
+git clone https://github.com/dariche-vpn/pg-subscription-template.git
+cd pg-subscription-template
 bun install
-bun run build
+VITE_FALLBACK_LANGUAGE=ru bun run build
 ```
 
 Используйте собранный файл:
@@ -77,7 +72,7 @@ sudo cp dist/index.html /var/lib/pasarguard/templates/subscription/index.html
 
 <a id="appearance-customization"></a>
 
-## Настройка Внешнего Вида
+## Настройка внешнего вида
 
 Укажите это в `.env` и соберите заново:
 
