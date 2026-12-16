@@ -33,34 +33,33 @@ The layout adapts to phones, tablets, and desktop screens, with compact spacing,
 
 ## One-Line Install / Update
 
+GitHub Actions builds all language variants and commits the ready-to-install HTML files into `dist/`. The server only downloads the selected HTML file; it does not need Bun, Node.js, source code, or a build step.
+
 Install the latest Dariche subscription template in PasarGuard (Persian fallback):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang fa
 ```
 
-The installer downloads the selected source version, installs Bun if needed, builds the selected language on the server, configures PasarGuard's custom template path, and restarts PasarGuard when its CLI is available. It requires `curl`, `tar`, and an internet connection.
-
-Optional: change `fa` to `en`, `zh`, or `ru`. To pin a release, append `--version vX.Y.Z`.
+Optional: change `fa` to `en`, `zh`, or `ru`. To install from another branch or tag that already contains built files, append `--version <branch-or-tag>`.
 
 ## Manual Install
 
-1. Download template:
+For the Persian build:
 
 ```sh
 sudo mkdir -p /var/lib/pasarguard/templates/subscription
-sudo wget -O /var/lib/pasarguard/templates/subscription/index.html \
-https://github.com/dariche-vpn/pg-subscription-template/releases/latest/download/index.html
+sudo curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/dist/fa.html -o /var/lib/pasarguard/templates/subscription/index.html
 ```
 
-2. Configure PasarGuard in `/opt/pasarguard/.env`:
+Configure PasarGuard in `/opt/pasarguard/.env`:
 
 ```dotenv
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/pasarguard/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
 ```
 
-3. Restart:
+Restart:
 
 ```sh
 pasarguard restart
@@ -69,10 +68,10 @@ pasarguard restart
 ## Build From Source
 
 ```sh
-git clone https://github.com/PasarGuard/subscription-template.git
-cd subscription-template
+git clone https://github.com/dariche-vpn/pg-subscription-template.git
+cd pg-subscription-template
 bun install
-bun run build
+VITE_FALLBACK_LANGUAGE=fa bun run build
 ```
 
 Use the built file:
