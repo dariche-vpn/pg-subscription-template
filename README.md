@@ -7,6 +7,12 @@ Responsive subscription page template for PasarGuard.
   <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
 </p>
 
+## Dariche Compact Dashboard
+
+The Dariche edition prioritizes the information a subscriber opens the page to see. Account status, remaining validity, traffic usage, and subscription actions are grouped into a compact first-screen dashboard. Secondary content such as usage history and supported client apps stays below the primary account summary.
+
+The layout adapts to phones, tablets, and desktop screens, with compact spacing, touch-friendly controls, RTL support, and the existing language/theme and configuration workflows preserved.
+
 ## Features
 
 - Languages: `en`, `fa`, `zh`, `ru`
