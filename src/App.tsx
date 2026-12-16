@@ -239,7 +239,7 @@ function App() {
 
   return (
     <Layout>
-      <div className="relative min-h-screen overflow-hidden">
+      <div className="subscription-shell relative min-h-[100svh] overflow-hidden">
         {/* Background Elements */}
         <div className="fixed inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none"></div>
         <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -247,11 +247,11 @@ function App() {
 
         {/* Hero Section */}
         <div className="relative">
-          <div className="container relative px-4 pt-12 mx-auto max-w-7xl">
+          <div className="container relative mx-auto max-w-7xl px-3 pt-4 sm:px-4 sm:pt-5 lg:pt-6">
             {/* Header */}
-            <div className="flex sm:items-center sm:justify-between gap-4 sm:gap-0 mb-8 sm:mb-12 animate-fadeIn">
+            <div className="flex sm:items-center sm:justify-between gap-3 sm:gap-0 mb-4 sm:mb-5 animate-fadeIn">
               <div className="flex-1 min-w-0">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2 text-foreground">
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-1 text-foreground">
                   {t('dashboard.title')}
                 </h1>
                 <div className="flex min-w-0 items-center gap-2 text-end sm:gap-3">
@@ -293,7 +293,7 @@ function App() {
 
             {/* Announcements */}
             {hasAnnouncement && (
-              <div className="mb-6 sm:mb-8 animate-fadeIn">
+              <div className="mb-3 sm:mb-4 animate-fadeIn">
                 <div className="p-4 rounded-2xl border bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20 hover:shadow-lg transition-all duration-300">
                   <div className="flex items-start gap-3">
                     <div className="shrink-0 mt-0.5">
@@ -304,7 +304,7 @@ function App() {
                         {t('userInfo.announcement')}
                       </div>
                       {announcementMessage && (
-                        <p className="page-meta mb-2 whitespace-pre-wrap break-words">
+                        <p className="page-meta mb-2 max-h-14 overflow-y-auto whitespace-pre-wrap break-words">
                           {announcementMessage}
                         </p>
                       )}
@@ -328,14 +328,14 @@ function App() {
             )}
 
             {/* Status Hero Card */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-5">
               {/* Main Status Card */}
-              <div className={`lg:col-span-2 relative p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border ${statusStyle.borderColor} bg-card shadow-lg animate-fadeIn hover:shadow-xl transition-all duration-300`}>
-                <div className={`absolute inset-0 ${statusStyle.bgColor} rounded-2xl sm:rounded-3xl -z-10`}></div>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+              <div className={`lg:col-span-2 relative p-4 sm:p-5 lg:p-6 rounded-2xl border ${statusStyle.borderColor} bg-card shadow-lg animate-fadeIn hover:shadow-xl transition-all duration-300`}>
+                <div className={`absolute inset-0 ${statusStyle.bgColor} rounded-2xl rounded-2xl -z-10`}></div>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 sm:gap-3 mb-2">
-                      <span className={`text-2xl sm:text-3xl lg:text-4xl font-bold ${statusStyle.color}`}>
+                      <span className={`text-xl sm:text-2xl lg:text-3xl font-bold ${statusStyle.color}`}>
                         {t(`status.${normalizedStatus}`).toUpperCase()}
                       </span>
                       <div className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${statusStyle.color.replace('text-', 'bg-')} animate-pulse`}></div>
@@ -350,8 +350,8 @@ function App() {
                 </div>
 
                 {/* Circular Progress */}
-                <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-                  <div className="relative w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 shrink-0">
+                <div className="flex flex-row items-center gap-4 sm:gap-6">
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 shrink-0">
                     <svg className="transform -rotate-90 w-full h-full">
                       <circle
                         cx="50%"
@@ -400,7 +400,7 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="flex-1 w-full space-y-4 sm:space-y-5">
+                  <div className="flex-1 w-full space-y-2 sm:space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="page-label">{t('userInfo.totalLimit')}</span>
                       <span dir="ltr" className="page-value">
@@ -428,18 +428,18 @@ function App() {
               </div>
 
               {/* Stats Cards */}
-              <div className="grid grid-cols-1 gap-4 sm:gap-6">
-                <div className="relative p-4 sm:p-6 rounded-2xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
+              <div className="grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3">
+                <div className="relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10">
                     <div className="page-label mb-2">{t('userInfo.lifetimeTraffic')}</div>
-                    <div dir="ltr" className="page-metric-value sm:text-3xl">
+                    <div dir="ltr" className="page-metric-value sm:text-2xl">
                       {formatBytes(effectiveData.lifetime_used_traffic || 0)}
                     </div>
                   </div>
                 </div>
 
-                <div className="relative p-4 sm:p-6 rounded-2xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
+                <div className="relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10">
                     <div className="page-label mb-2">
@@ -485,7 +485,7 @@ function App() {
                   </div>
                 </div>
 
-                <div className="relative p-4 sm:p-6 rounded-2xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
+                <div className="relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10">
                     <div className="page-label mb-2">{t('userInfo.lastOnline')}</div>
@@ -503,7 +503,7 @@ function App() {
         </div>
 
         {/* Content Section */}
-        <div className="container relative px-4 py-6 sm:py-12 mx-auto max-w-7xl overflow-x-hidden">
+        <div className="container relative mx-auto max-w-7xl overflow-x-hidden px-3 pb-5 pt-1 sm:px-4 sm:pb-8">
 
           {/* Conditional rendering based on available data */}
           {(() => {
@@ -545,7 +545,7 @@ function App() {
           })()}
 
           {/* Separator */}
-          <div className="my-8 sm:my-12">
+          <div className="my-4 sm:my-6">
             <div className="flex items-center gap-4 animate-fadeIn">
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
               <div className="px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-primary/5 text-sm font-medium text-primary border border-primary/20 hover:border-primary/30 transition-all duration-300 hover:scale-105">
@@ -557,7 +557,7 @@ function App() {
           </div>
 
           {/* Apps section under chart and configs */}
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-3 sm:mt-4">
             <AppsList />
           </div>
         </div>
