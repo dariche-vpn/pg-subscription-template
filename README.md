@@ -3,8 +3,8 @@
 Responsive subscription page template for PasarGuard.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
 </p>
 
 ## Dariche Compact Dashboard
@@ -31,17 +31,17 @@ The layout adapts to phones, tablets, and desktop screens, with compact spacing,
 | `v2` | `v3` |
 | Other versions | `v2`, `v1` |
 
-## Quick Start (Recommended)
+## One-Line Install / Update
 
-Run installer script (choose your fallback language):
+Install the latest Dariche subscription template in PasarGuard (Persian fallback):
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/PasarGuard/subscription-template/main/install.sh | sudo bash -s -- --lang fa
+```bash
+curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang fa
 ```
 
-Supported values for `--lang`: `en`, `fa`, `zh`, `ru`
-Supported values for `--version`: `latest` (default) or a release tag like `v2.0.0`
-To install a specific release, add `--version <tag>`.
+The installer downloads the latest published build, configures PasarGuard's custom subscription template path, and restarts PasarGuard when its CLI is available.
+
+Optional: change `fa` to `en`, `zh`, or `ru`. To pin a release, append `--version vX.Y.Z`.
 
 ## Manual Install
 
@@ -50,7 +50,7 @@ To install a specific release, add `--version <tag>`.
 ```sh
 sudo mkdir -p /var/lib/pasarguard/templates/subscription
 sudo wget -O /var/lib/pasarguard/templates/subscription/index.html \
-https://github.com/PasarGuard/subscription-template/releases/latest/download/index.html
+https://github.com/dariche-vpn/pg-subscription-template/releases/latest/download/index.html
 ```
 
 2. Configure PasarGuard in `/opt/pasarguard/.env`:
