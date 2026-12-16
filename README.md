@@ -39,7 +39,7 @@ Install the latest Dariche subscription template in PasarGuard (Persian fallback
 curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang fa
 ```
 
-The installer downloads the latest published build, configures PasarGuard's custom subscription template path, and restarts PasarGuard when its CLI is available.
+The installer downloads the selected source version, installs Bun if needed, builds the selected language on the server, configures PasarGuard's custom template path, and restarts PasarGuard when its CLI is available. It requires `curl`, `tar`, and an internet connection.
 
 Optional: change `fa` to `en`, `zh`, or `ru`. To pin a release, append `--version vX.Y.Z`.
 
