@@ -3,8 +3,8 @@
 PasarGuard 的响应式订阅页面模板。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
-  <img src="https://raw.githubusercontent.com/PasarGuard/subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/en.png" alt="English UI" width="40%">
+  <img src="https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/refs/heads/main/screenshots/fa.png" alt="Persian UI" width="30%">
 </p>
 
 ## 功能
@@ -27,34 +27,29 @@ PasarGuard 的响应式订阅页面模板。
 
 ## 快速安装（推荐）
 
-运行安装脚本（选择默认语言）：
+GitHub Actions 会预先构建所有语言版本，并将可直接安装的 HTML 文件提交到仓库的 `dist/` 目录。服务器只需下载对应文件，无需安装 Bun、Node.js、下载源码或在服务器上构建。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/PasarGuard/subscription-template/main/install.sh | sudo bash -s -- --lang zh
+curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang zh
 ```
 
-`--lang` 支持：`en`、`fa`、`zh`、`ru`
-`--version` 支持：`latest`（默认）或像 `v2.0.0` 这样的发布标签
-如需安装指定版本，请添加 `--version <tag>`。
+`--lang` 支持：`en`、`fa`、`zh`、`ru`。如需安装其他分支或标签中的构建版本，请添加 `--version <branch-or-tag>`，且该版本必须包含已构建的文件。
 
 ## 手动安装
 
-1. 下载模板：
-
 ```sh
 sudo mkdir -p /var/lib/pasarguard/templates/subscription
-sudo wget -O /var/lib/pasarguard/templates/subscription/index.html \
-https://github.com/PasarGuard/subscription-template/releases/latest/download/zh.html
+sudo curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/dist/zh.html -o /var/lib/pasarguard/templates/subscription/index.html
 ```
 
-2. 在 `/opt/pasarguard/.env` 中配置 PasarGuard：
+在 `/opt/pasarguard/.env` 中配置 PasarGuard：
 
 ```dotenv
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/pasarguard/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
 ```
 
-3. 重启：
+重启：
 
 ```sh
 pasarguard restart
@@ -63,10 +58,10 @@ pasarguard restart
 ## 从源码构建
 
 ```sh
-git clone https://github.com/PasarGuard/subscription-template.git
-cd subscription-template
+git clone https://github.com/dariche-vpn/pg-subscription-template.git
+cd pg-subscription-template
 bun install
-bun run build
+VITE_FALLBACK_LANGUAGE=zh bun run build
 ```
 
 使用生成的文件：
