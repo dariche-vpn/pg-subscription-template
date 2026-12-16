@@ -10,7 +10,7 @@ ENV_FILE="/opt/pasarguard/.env"
 
 usage() {
   cat <<'EOF'
-Usage: install.sh [--lang en|fa|zh|ru] [--version latest|<tag>]
+Usage: install.sh [--lang en|fa|zh|ru] [--version latest|<branch-or-tag>]
 
 Examples:
   install.sh
@@ -27,7 +27,7 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --version)
-      [[ $# -ge 2 ]] || { echo "Error: --version needs a value (latest|<tag>)." >&2; exit 1; }
+      [[ $# -ge 2 ]] || { echo "Error: --version needs a value (latest|<branch-or-tag>)." >&2; exit 1; }
       VERSION="$2"
       shift 2
       ;;
@@ -54,45 +54,38 @@ esac
 [[ -n "$VERSION" ]] || { echo "Error: version cannot be empty." >&2; exit 1; }
 
 if [[ "$VERSION" == "latest" ]]; then
-  SOURCE_URL="https://github.com/${REPO}/archive/refs/heads/main.tar.gz"
-else
-  SOURCE_URL="https://github.com/${REPO}/archive/refs/tags/${VERSION}.tar.gz"
+  VERSION="main"
 fi
 
-for command_name in curl tar; do
+for command_name in curl install; do
   command -v "$command_name" >/dev/null 2>&1 || {
     echo "Error: '$command_name' is required." >&2
     exit 1
   }
 done
 
-BUILD_DIR="$(mktemp -d)"
+TMP_FILE="$(mktemp)"
 cleanup() {
-  rm -rf "$BUILD_DIR"
+  rm -f "$TMP_FILE"
 }
 trap cleanup EXIT
 
-echo "Downloading Dariche template source (${VERSION})..."
-curl -fsSL "$SOURCE_URL" | tar -xz -C "$BUILD_DIR" --strip-components=1
+SOURCE_URL="https://raw.githubusercontent.com/${REPO}/${VERSION}/dist/${LANG_CODE}.html"
 
-if ! command -v bun >/dev/null 2>&1; then
-  echo "Bun not found; installing Bun..."
-  curl -fsSL https://bun.sh/install | bash
-  export PATH="$HOME/.bun/bin:$PATH"
+echo "Downloading prebuilt Dariche template (${LANG_CODE}, ${VERSION})..."
+if ! curl --retry 3 --retry-delay 2 -fsSL "$SOURCE_URL" -o "$TMP_FILE"; then
+  echo "Error: prebuilt file not found at $SOURCE_URL" >&2
+  echo "Make sure GitHub Actions has completed successfully for this branch or tag." >&2
+  exit 1
 fi
 
-command -v bun >/dev/null 2>&1 || {
-  echo "Error: Bun installation failed or Bun is not on PATH." >&2
+if ! grep -qi '<html' "$TMP_FILE"; then
+  echo "Error: downloaded file does not look like an HTML page." >&2
   exit 1
-}
-
-echo "Installing dependencies and building (${LANG_CODE})..."
-cd "$BUILD_DIR"
-bun install --frozen-lockfile
-VITE_FALLBACK_LANGUAGE="$LANG_CODE" bun run build
+fi
 
 mkdir -p "$DEST_DIR"
-install -m 0644 "$BUILD_DIR/dist/index.html" "$DEST_FILE"
+install -m 0644 "$TMP_FILE" "$DEST_FILE"
 
 mkdir -p "$(dirname "$ENV_FILE")"
 touch "$ENV_FILE"
@@ -111,8 +104,8 @@ fi
 
 if command -v pasarguard >/dev/null 2>&1; then
   pasarguard restart
-  echo "Installed Dariche template (${LANG_CODE}, ${VERSION}) and restarted PasarGuard."
+  echo "Installed prebuilt Dariche template (${LANG_CODE}, ${VERSION}) and restarted PasarGuard."
 else
-  echo "Installed Dariche template (${LANG_CODE}, ${VERSION}) at ${DEST_FILE}."
+  echo "Installed prebuilt Dariche template (${LANG_CODE}, ${VERSION}) at ${DEST_FILE}."
   echo "pasarguard command not found; restart the service manually."
 fi
