@@ -33,34 +33,33 @@
 
 ## نصب یک‌خطی (پیشنهادی)
 
-برای نصب یا به‌روزرسانی آخرین نسخه قالب دریچه با زبان پیش‌فرض فارسی، فقط این دستور را روی سرور PasarGuard اجرا کنید:
+GitHub Actions همه زبان‌ها را از قبل build می‌کند و فایل‌های HTML آماده را در پوشه `dist/` مخزن قرار می‌دهد. سرور فقط فایل آماده را دانلود و جایگزین می‌کند؛ بنابراین نیازی به Bun، Node.js، دریافت سورس یا build روی سرور نیست.
+
+برای نصب یا به‌روزرسانی آخرین نسخه قالب دریچه با زبان پیش‌فرض فارسی:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/install.sh | sudo bash -s -- --lang fa
 ```
 
-اسکریپت سورس نسخه انتخاب‌شده را دریافت می‌کند، در صورت نیاز Bun را نصب می‌کند، قالب را روی سرور build می‌گیرد، مسیر قالب سفارشی را در تنظیمات PasarGuard ثبت می‌کند و در صورت در دسترس بودن دستور `pasarguard` سرویس را راه‌اندازی مجدد می‌کند. وجود `curl`، `tar` و دسترسی اینترنت لازم است.
-
-برای زبان دیگر، `fa` را با `en`، `zh` یا `ru` جایگزین کنید. برای نصب نسخه مشخص، گزینه `--version vX.Y.Z` را به انتهای دستور اضافه کنید.
+برای زبان دیگر، `fa` را با `en`، `zh` یا `ru` جایگزین کنید. برای نصب از شاخه یا تگی که فایل‌های buildشده را دارد، گزینه `--version <branch-or-tag>` را اضافه کنید.
 
 ## نصب دستی
 
-1. دانلود قالب:
+برای نسخه فارسی:
 
 ```sh
 sudo mkdir -p /var/lib/pasarguard/templates/subscription
-sudo wget -O /var/lib/pasarguard/templates/subscription/index.html \
-https://github.com/dariche-vpn/pg-subscription-template/releases/latest/download/index.html
+sudo curl -fsSL https://raw.githubusercontent.com/dariche-vpn/pg-subscription-template/main/dist/fa.html -o /var/lib/pasarguard/templates/subscription/index.html
 ```
 
-2. تنظیم PasarGuard در فایل `/opt/pasarguard/.env`:
+تنظیم PasarGuard در فایل `/opt/pasarguard/.env`:
 
 ```dotenv
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/pasarguard/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
 ```
 
-3. راه‌اندازی مجدد:
+راه‌اندازی مجدد:
 
 ```sh
 pasarguard restart
@@ -69,10 +68,10 @@ pasarguard restart
 ## ساخت از سورس
 
 ```sh
-git clone https://github.com/PasarGuard/subscription-template.git
-cd subscription-template
+git clone https://github.com/dariche-vpn/pg-subscription-template.git
+cd pg-subscription-template
 bun install
-bun run build
+VITE_FALLBACK_LANGUAGE=fa bun run build
 ```
 
 استفاده از فایل ساخته‌شده:
