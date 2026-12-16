@@ -428,7 +428,7 @@ function App() {
               </div>
 
               {/* Stats Cards */}
-              <div className="grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-3">
                 <div className="relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10">
@@ -485,7 +485,7 @@ function App() {
                   </div>
                 </div>
 
-                <div className="relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
+                <div className="col-span-2 lg:col-span-1 relative p-3 sm:p-4 rounded-xl border bg-card overflow-hidden animate-fadeIn hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10">
                     <div className="page-label mb-2">{t('userInfo.lastOnline')}</div>
@@ -498,51 +498,32 @@ function App() {
                   </div>
                 </div>
               </div>
+
+              {/* Primary connection actions stay in the first-screen account view */}
+              <div className="mt-3 max-h-36 overflow-y-auto sm:mt-4">
+                {configData?.links && configData.links.length > 0 ? (
+                  <ConnectionLinks links={configData.links} />
+                ) : (
+                  <ProminentSubscriptionLink />
+                )}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Content Section */}
+        {/* Secondary content: usage history and supported client apps */}
         <div className="container relative mx-auto max-w-7xl overflow-x-hidden px-3 pb-5 pt-1 sm:px-4 sm:pb-8">
-
-          {/* Conditional rendering based on available data */}
-          {(() => {
-            const hasLinks = configData?.links && configData.links.length > 0;
-            const hasChartContainer = !chartError; // Always show chart container if no error (even during loading)
-
-            if (!hasLinks && !hasChartContainer) {
-              return null;
-            }
-
-            const usageData = getChartUsageData(chartData?.stats);
-            const isChartLoading = !chartError && !chartData;
-
-            return (
-              <div className={`grid grid-cols-1 gap-6 sm:gap-8 w-full ${hasLinks && hasChartContainer ? 'lg:grid-cols-2' : ''}`}>
-                {/* Connection Links - Order 2 on mobile, 1 on desktop */}
-                {hasLinks ? (
-                  <div className={hasChartContainer ? 'order-2 lg:order-1' : ''}>
-                    <ConnectionLinks links={configData.links} />
-                  </div>
-                ) : (
-                  <ProminentSubscriptionLink hasChart={hasChartContainer} />
-                )}
-
-                {/* Usage Chart - Order 1 on mobile, 2 on desktop */}
-                {hasChartContainer && (
-                  <div className={cn("space-y-4 animate-fadeIn w-full min-w-0", hasLinks && 'order-1 lg:order-2')}>
-                    <TrafficChart
-                      data={usageData}
-                      isLoading={isChartLoading}
-                      error={chartError}
-                      timeRange={timeRange}
-                      onTimeRangeChange={setTimeRange}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+          {!chartError && (
+            <div className="w-full min-w-0">
+              <TrafficChart
+                data={getChartUsageData(chartData?.stats)}
+                isLoading={!chartData}
+                error={chartError}
+                timeRange={timeRange}
+                onTimeRangeChange={setTimeRange}
+              />
+            </div>
+          )}
 
           {/* Separator */}
           <div className="my-4 sm:my-6">
