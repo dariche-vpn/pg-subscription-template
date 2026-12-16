@@ -1,6 +1,8 @@
 name: Release
 
 on:
+    push:
+        branches: [main]
     release:
         types: [published]
     workflow_dispatch:
@@ -86,7 +88,7 @@ jobs:
     publish:
         name: Attach assets to release
         needs: build
-        if: github.event_name == 'release'
+        if: github.event_name == 'push' || (github.event_name == 'release' && github.event.release.tag_name != 'latest')
         runs-on: ubuntu-latest
         steps:
             - name: Download all artifacts
@@ -97,4 +99,8 @@ jobs:
             - name: Publish release assets
               uses: softprops/action-gh-release@v2
               with:
+                  tag_name: ${{ github.event_name == 'push' && 'latest' || github.event.release.tag_name }}
+                  target_commitish: ${{ github.sha }}
+                  name: ${{ github.event_name == 'push' && 'Latest build' || github.event.release.name }}
+                  make_latest: true
                   files: release-assets/**/*.html
